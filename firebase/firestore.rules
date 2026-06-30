@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isReviewer() {
+      return signedIn()
+        && userDoc().data.role in ['reviewer', 'admin', 'super_admin'];
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && userDoc().data.role in ['admin', 'super_admin'];
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'user';
+
+      // Anyone signed in can read any user profile (for feed profile cards)
+      // Unauthenticated reads are allowed for password reset username verification
+      allow read: if signedIn() || request.auth == null;
+
+      // Users can update their own profile (bio, picture, contact info)
+      // but cannot change their own role
+      allow update: if signedIn()
+        && (
+          (
+            request.auth.uid == userId
+            && resource.data.role == request.resource.data.role
+          )
+          || isAdmin()
+        );
+    }
+
+    // Cultural resources
+    match /cultural_resources/{resourceId} {
+      // Approved resources are public; authors and reviewers can see others
+      allow read: if resource.data.status in ['approved', 'published']
+        || (signedIn() && resource.data.user_id == request.auth.uid)
+        || isReviewer();
+
+      allow create: if signedIn()
+        && request.resource.data.user_id == request.auth.uid
+        && request.resource.data.status == 'pending';
+
+      // Authors can edit their own pending/rejected submissions
+      // Reviewers can update status
+      // Anyone signed in can update likes and comment_count
+      allow update: if signedIn()
+        && (
+          (
+            resource.data.user_id == request.auth.uid
+            && resource.data.status in ['pending', 'rejected']
+            && request.resource.data.status in ['pending', 'rejected']
+          )
+          || isReviewer()
+          || (
+            // Allow likes & comment_count updates by any signed-in user
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['likes', 'comment_count', 'updated_at'])
+          )
+        );
+
+      // Admins and reviewers can delete any resource regardless of status
+      allow delete: if isReviewer();
+
+      // Comments subcollection
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.user_id == request.auth.uid;
+        allow delete: if signedIn()
+          && resource.data.user_id == request.auth.uid;
+      }
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if isReviewer()
+        || resource.data.reviewer_id == request.auth.uid;
+
+      allow create: if isReviewer()
+        && request.resource.data.reviewer_id == request.auth.uid;
+    }
+
+    // Notifications subcollection per user
+    match /users/{userId}/notifications/{notifId} {
+      allow read, update, delete: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn();
+    }
+  }
+}

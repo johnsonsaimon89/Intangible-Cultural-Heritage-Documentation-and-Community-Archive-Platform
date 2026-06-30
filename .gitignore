@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.env
+build/
+coverage/
+ios/Pods/
+*.iml
+node_modules/
+.firebase/
+.cursor/
+.idea/

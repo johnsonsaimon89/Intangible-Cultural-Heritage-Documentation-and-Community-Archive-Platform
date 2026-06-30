@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "name": "Community App",
+      "path": "community-app"
+    },
+    {
+      "name": "Admin Dashboard",
+      "path": "admin-dashboard"
+    },
+    {
+      "name": "Firebase Functions",
+      "path": "functions"
+    },
+    {
+      "name": "Firebase Config",
+      "path": "firebase"
+    }
+  ],
+  "settings": {
+    "chat.tools.terminal.autoApprove": {
+      "flutter": true
+    }
+  }
+}

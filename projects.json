@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "name": "Cultural Heritage Community App",
+      "path": "community-app",
+      "type": "Flutter mobile/web app",
+      "backend": "Firebase"
+    },
+    {
+      "name": "Cultural Heritage Admin Dashboard",
+      "path": "admin-dashboard",
+      "type": "React web dashboard",
+      "backend": "Firebase"
+    }
+  ],
+  "shared": [
+    {
+      "name": "Firebase Functions",
+      "path": "functions"
+    },
+    {
+      "name": "Firebase Rules and Indexes",
+      "path": "firebase"
+    }
+  ]
+}

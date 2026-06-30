@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "593846252366",
+    "project_id": "heritagemobapp",
+    "storage_bucket": "heritagemobapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593846252366:android:b52cbf7c708aeb5000241f",
+        "android_client_info": {
+          "package_name": "HeritageMob.App"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "593846252366-ga06ilveqvt7i57hpuieru39p9nta278.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-pr7dODFafkiGJ-Cr6Jx_T2elbK85hrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "593846252366-ga06ilveqvt7i57hpuieru39p9nta278.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "593846252366-d0k7jh7a7bt6g99f7j8a6gtq3gbl94dl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "HeritageMobApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
